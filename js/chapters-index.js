@@ -10,6 +10,7 @@ window.SUBJECT_CONFIG = {
   heroTitle: 'Откриј Средњи век, Немањиће и Нови век са Нађом!',
   heroDesc: 'Свих <strong>7 тема уџбеника</strong> подељено је у <strong>14 хронолошких поглавља</strong> — са живим времепловом (476–1789), мапама Немањића и Косовске битке, изазовима извора, мини-играма и Тестовима 1–7!',
   heroImage: 'media/hist-hero.jpg',
+  heroVideo: 'media/hero-video.mp4',
   heroCaption: 'ИСТОРИЈСКИ ВРЕМЕПЛОВ СА НАЂОМ 👑',
   formulaDrawerTitle: '📜 Најважније године и појмови Историје 6',
   sidebarIcon: '📜',
