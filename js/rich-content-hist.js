@@ -37,12 +37,12 @@
         }
       ],
       livingVideo: {
-        src: 'media/living-hist-1-1.mp4',
+        src: 'media/living-hist-1-1.mp4?v=2',
         poster: 'media/gal-hist-1-1-1.jpg',
         caption: '🎬 Оживљена историјска слика (Veo): Средњовековни замак Пјерфон'
       },
       gallery: [
-        { src: 'media/gal-hist-1-1-1.jpg', video: 'media/living-hist-1-1.mp4', badge: 'Замак', caption: 'Средњовековни замак Пјерфон — утврђено средиште феудалне власти и витешке одбране.' },
+        { src: 'media/gal-hist-1-1-1.jpg', video: 'media/living-hist-1-1.mp4?v=2', badge: 'Замак', caption: 'Средњовековни замак Пјерфон — утврђено средиште феудалне власти и витешке одбране.' },
         { src: 'media/gal-hist-1-1-2.jpg', badge: 'Минијатура', caption: 'Илустровани календар „Пребогати часловац војводе од Берија”: кметови раде на пољу под замком.' }
       ],
       creativeQuiz: [
