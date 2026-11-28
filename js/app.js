@@ -265,6 +265,7 @@
           <div class="hero-cta-row">
             <button class="btn btn-coral" id="hero-ch3-btn">${featCh.icon} ${featCh.shortTitle}</button>
             <button class="btn btn-primary" id="hero-kontrolni-btn">📝 Тест и Контролни</button>
+            <button class="btn btn-ghost" id="hero-nl-btn">📕 Нови Логос (35 лекција)</button>
           </div>
           <div class="hero-progress-bar-wrap">
             <div class="hero-progress-head">
@@ -295,6 +296,8 @@
 
       <section class="chapters-grid" id="chapters-grid"></section>
 
+      <div id="alt-publisher-host"></div>
+
       <section class="kontrolni-banner" style="margin-top:26px;">
         <img src="${CFG.bannerImage || CFG.heroImage || featCh.image}" alt="Тест знања" />
         <div>
@@ -323,7 +326,19 @@
     }
     root.querySelector('#hero-ch3-btn').addEventListener('click', () => openChapter(featId));
     root.querySelector('#hero-kontrolni-btn').addEventListener('click', () => openKontrolni(featId));
+    const nlHeroBtn = root.querySelector('#hero-nl-btn');
+    if (nlHeroBtn) {
+      nlHeroBtn.addEventListener('click', () => {
+        const nlHost = root.querySelector('#alt-publisher-host');
+        if (nlHost) nlHost.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
     root.querySelector('#banner-kontrolni-btn').addEventListener('click', () => openKontrolni(featId));
+
+    const altPubHost = root.querySelector('#alt-publisher-host');
+    if (altPubHost && global.NoviLogos && global.NoviLogos.renderHomeModule) {
+      global.NoviLogos.renderHomeModule(altPubHost);
+    }
 
     const grid = root.querySelector('#chapters-grid');
     BookIndex.CHAPTERS.forEach((ch) => {
@@ -369,7 +384,7 @@
       grid.appendChild(card);
     });
 
-    Translit.applyToNode(root);
+    if (global.Translit) Translit.applyToNode(root);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -465,7 +480,7 @@
       grid.appendChild(card);
     });
 
-    Translit.applyToNode(root);
+    if (global.Translit) Translit.applyToNode(root);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -682,8 +697,11 @@
     }
     const explainers = lesson.explainers || rich.explainers;
     const expHost = root.querySelector('#sec-explainers');
+    const preferNoviLogos = Boolean(global._preferNoviLogosTabOnce);
+    global._preferNoviLogosTabOnce = false;
     if (expHost && explainers && explainers.length) {
-      let activeExp = 0;
+      const nlIdx = explainers.findIndex((e) => e.label && e.label.indexOf('Нови Логос') !== -1);
+      let activeExp = (preferNoviLogos && nlIdx >= 0) ? nlIdx : 0;
       function renderExplainers() {
         const cur = explainers[activeExp];
         let bodyHtml = cur.html || '';
@@ -796,8 +814,12 @@
       }
     });
 
-    Translit.applyToNode(root);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (global.Translit) Translit.applyToNode(root);
+    if (preferNoviLogos && expHost) {
+      setTimeout(() => expHost.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   /* ===================== KONTROLNI VIEW ===================== */

@@ -33,6 +33,9 @@
     let setNumber = 1;
     let isGeneratedSet = false;
     let currentQuestions = lesson.quiz;
+    if (global.QuizGenerator && global.QuizGenerator.seedBaseTexts) {
+      global.QuizGenerator.seedBaseTexts(lesson.id, (lesson.quiz || []).map((q) => q.text));
+    }
 
     const chapter = global.BookIndex ? global.BookIndex.getChapterOfLesson(lesson.id) : null;
     const nextInCh = global.BookIndex ? global.BookIndex.getNextInChapter(lesson.id) : null;
