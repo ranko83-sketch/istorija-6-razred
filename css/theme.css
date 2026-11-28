@@ -711,3 +711,102 @@ body {
     text-align: center;
   }
 }
+
+/* ---------- BIGZ 6 Callout, Badges & Mind Maps ---------- */
+.exp-bigz {
+  background: linear-gradient(155deg, #f7fee7 0%, #ecfdf5 100%);
+  border: 2px solid #34d399;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.bgz-tag-line {
+  font-size: 0.9rem;
+  color: #065f46;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #6ee7b7;
+}
+.bgz-lead {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bgz-bullets {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+.bgz-bullets li {
+  margin-bottom: 6px;
+}
+.bgz-mind-note {
+  background: #ffffff;
+  border-left: 4px solid #059669;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.bgz-pill.active,
+.bgz-pill:hover {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+.bgz-lnum {
+  flex: 0 0 auto;
+  min-width: 38px;
+  padding: 0 7px;
+  background: #d1fae5;
+  color: #065f46;
+}
+.bgz-lgo {
+  color: #047857;
+}
+.bgz-mm-card {
+  background: #ffffff;
+  border: 2px solid #a7f3d0;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+.bgz-mm-card h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  color: #065f46;
+}
+.bgz-mm-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.bgz-mm-col {
+  background: #f0fdf4;
+  border: 1.5px solid #bbf7d0;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.bgz-mm-col h4 {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+  color: #047857;
+}
+.bgz-mm-col ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+  line-height: 1.5;
+}
+.bgz-mm-col li {
+  margin-bottom: 5px;
+}
+
+@media (max-width: 680px) {
+  .bgz-mm-card {
+    padding: 13px 12px;
+  }
+  .bgz-mm-cols {
+    grid-template-columns: 1fr;
+  }
+}

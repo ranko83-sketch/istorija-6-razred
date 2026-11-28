@@ -265,7 +265,7 @@
           <div class="hero-cta-row">
             <button class="btn btn-coral" id="hero-ch3-btn">${featCh.icon} ${featCh.shortTitle}</button>
             <button class="btn btn-primary" id="hero-kontrolni-btn">📝 Тест и Контролни</button>
-            <button class="btn btn-ghost" id="hero-nl-btn">📕 Нови Логос (35 лекција)</button>
+            <button class="btn btn-ghost" id="hero-nl-btn">📚 Нови Логос & БИГЗ (3 уџбеника)</button>
           </div>
           <div class="hero-progress-bar-wrap">
             <div class="hero-progress-head">
@@ -698,10 +698,14 @@
     const explainers = lesson.explainers || rich.explainers;
     const expHost = root.querySelector('#sec-explainers');
     const preferNoviLogos = Boolean(global._preferNoviLogosTabOnce);
+    const preferBigz = Boolean(global._preferBigzTabOnce);
     global._preferNoviLogosTabOnce = false;
+    global._preferBigzTabOnce = false;
+    const preferTargetTab = preferNoviLogos || preferBigz;
     if (expHost && explainers && explainers.length) {
       const nlIdx = explainers.findIndex((e) => e.label && e.label.indexOf('Нови Логос') !== -1);
-      let activeExp = (preferNoviLogos && nlIdx >= 0) ? nlIdx : 0;
+      const bgzIdx = explainers.findIndex((e) => e.label && e.label.indexOf('БИГЗ 6') !== -1);
+      let activeExp = (preferNoviLogos && nlIdx >= 0) ? nlIdx : ((preferBigz && bgzIdx >= 0) ? bgzIdx : 0);
       function renderExplainers() {
         const cur = explainers[activeExp];
         let bodyHtml = cur.html || '';
@@ -815,7 +819,7 @@
     });
 
     if (global.Translit) Translit.applyToNode(root);
-    if (preferNoviLogos && expHost) {
+    if (preferTargetTab && expHost) {
       setTimeout(() => expHost.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });

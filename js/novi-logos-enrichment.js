@@ -559,12 +559,20 @@
 
   function renderHomeModule(host) {
     if (!host) return;
-    var activeTab = 'lessons'; // 'lessons' | 'glossary'
+    var activeTab = 'lessons'; // 'lessons' | 'bigz' | 'mindmaps' | 'glossary'
     var query = '';
     var openUnit = 'I';
+    var openBigzUnit = '1';
 
     function jumpToLogosLesson(targetLessonId) {
       global._preferNoviLogosTabOnce = true;
+      if (global.App && global.App.openLesson) {
+        global.App.openLesson(targetLessonId);
+      }
+    }
+
+    function jumpToBigzLesson(targetLessonId) {
+      global._preferBigzTabOnce = true;
       if (global.App && global.App.openLesson) {
         global.App.openLesson(targetLessonId);
       }
@@ -576,56 +584,86 @@
         if (!qKey) return true;
         return toSearchKey(row[0] + ' ' + row[1]).indexOf(qKey) !== -1;
       });
+      var bigz = global.BigzBook || null;
+
+      var bodyHtml = '';
+      if (activeTab === 'lessons') {
+        var u = NL_UNITS.find(function (x) { return x.num === openUnit; }) || NL_UNITS[0];
+        bodyHtml =
+          '<div class="nl-unit-pills">' +
+            NL_UNITS.map(function (un) {
+              return '<button type="button" class="nl-unit-pill ' + (openUnit === un.num ? 'active' : '') + '" data-nlunit="' + un.num + '">' + un.num + '. ' + un.title + ' <small>(' + un.pages + ')</small></button>';
+            }).join('') +
+          '</div>' +
+          '<div class="nl-lessons-list">' +
+            u.lessons.map(function (l) {
+              var targetLesson = global.BookIndex && global.BookIndex.getLesson(l.target);
+              var targetLabel = targetLesson ? (targetLesson.chapterNum + '.' + targetLesson.partNum + ' · ' + targetLesson.shortTitle) : l.target;
+              return '<button type="button" class="nl-lesson-row" data-nllesson="' + l.target + '">' +
+                '<span class="nl-lnum">' + l.num + '</span>' +
+                '<span class="nl-lbody">' +
+                  '<strong>' + l.title + '</strong>' +
+                  '<small>Нови Логос, стр. ' + l.p + ' · Отвара таб: <em>' + targetLabel + '</em></small>' +
+                '</span>' +
+                '<span class="nl-lgo">Отвори 📕 →</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+      } else if (activeTab === 'bigz' && bigz) {
+        var bu = bigz.UNITS.find(function (x) { return x.num === openBigzUnit; }) || bigz.UNITS[0];
+        bodyHtml =
+          '<div class="nl-unit-pills">' +
+            bigz.UNITS.map(function (un) {
+              return '<button type="button" class="nl-unit-pill bgz-pill ' + (openBigzUnit === un.num ? 'active' : '') + '" data-bgzunit="' + un.num + '">Тема ' + un.num + '. ' + un.title + ' <small>(' + un.pages + ')</small></button>';
+            }).join('') +
+          '</div>' +
+          '<div class="nl-lessons-list">' +
+            bu.lessons.map(function (l) {
+              var targetLesson = global.BookIndex && global.BookIndex.getLesson(l.target);
+              var targetLabel = targetLesson ? (targetLesson.chapterNum + '.' + targetLesson.partNum + ' · ' + targetLesson.shortTitle) : l.target;
+              return '<button type="button" class="nl-lesson-row bgz-row" data-bgzlesson="' + l.target + '">' +
+                '<span class="nl-lnum bgz-lnum">' + l.code + '</span>' +
+                '<span class="nl-lbody">' +
+                  '<strong>' + l.title + '</strong>' +
+                  '<small>БИГЗ 6, стр. ' + l.p + ' · Отвара таб: <em>' + targetLabel + '</em></small>' +
+                '</span>' +
+                '<span class="nl-lgo bgz-lgo">Отвори 📗 →</span>' +
+              '</button>';
+            }).join('') +
+          '</div>';
+      } else if (activeTab === 'mindmaps' && bigz) {
+        bodyHtml = bigz.renderMindMapsHtml();
+      } else {
+        bodyHtml =
+          '<div class="nl-glossary-box">' +
+            '<div class="nl-search-row">' +
+              '<input type="search" id="nl-glossary-search" class="nl-search-inp" value="' + query.replace(/"/g, '&quot;') + '" placeholder="Претражи појам (нпр. феуд, ктитор, перпер, склавиније, унијаћење...)" aria-label="Претражи историјске појмове" />' +
+              '<span class="nl-term-count">Приказано: ' + filteredTerms.length + ' / ' + GLOSSARY.length + '</span>' +
+            '</div>' +
+            '<div class="nl-glossary-grid">' +
+              filteredTerms.map(function (row) {
+                return '<div class="nl-term-card"><strong>' + row[0] + '</strong><p>' + row[1] + '</p></div>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      }
 
       host.innerHTML =
-        '<section class="nl-home-shell" aria-label="Алтернативни уџбеник Нови Логос">' +
+        '<section class="nl-home-shell" aria-label="Упоредни уџбеници: Нови Логос и БИГЗ 6">' +
           '<div class="nl-home-header">' +
             '<div>' +
-              '<span class="nl-badge">📕 Двоструки уџбеник · Нови Логос 6 (Др Душко Лопандић & Ивана Петровић, 2023)</span>' +
-              '<h2>🗺️ Мапа свих 35 лекција Новог Логоса & Историјски речник</h2>' +
-              '<p>Изабери било коју лекцију из програма <strong>Нови Логос</strong> да одмах отвориш одговарајући део са додатним табом <em>„📕 Нови Логос“</em> (извори, биографије, свакодневни живот и нова питања) или претражи речник појмова!</p>' +
+              '<span class="nl-badge">📚 Сва 3 уџбеника на једном месту · Церовац + Нови Логос 6 + БИГЗ 6</span>' +
+              '<h2>🗺️ Мапе 35+35 лекција (Нови Логос & БИГЗ), Мапе ума и Речник</h2>' +
+              '<p>Изабери лекцију из <strong>Новог Логоса</strong> (Лопандић–Петровић) или <strong>БИГЗ-а</strong> (Миливојевић–Лучић–Стојковски) да одмах скочиш на одговарајући упоредни таб, погледаш БИГЗ мапе ума или претражиш историјске појмове!</p>' +
             '</div>' +
             '<div class="nl-mode-tabs">' +
-              '<button type="button" class="nl-tab-btn ' + (activeTab === 'lessons' ? 'active' : '') + '" data-nltab="lessons">📚 6 целина · 35 лекција</button>' +
-              '<button type="button" class="nl-tab-btn ' + (activeTab === 'glossary' ? 'active' : '') + '" data-nltab="glossary">📖 Речник појмова (' + GLOSSARY.length + ')</button>' +
+              '<button type="button" class="nl-tab-btn ' + (activeTab === 'lessons' ? 'active' : '') + '" data-nltab="lessons">📕 Нови Логос (35)</button>' +
+              (bigz ? '<button type="button" class="nl-tab-btn ' + (activeTab === 'bigz' ? 'active' : '') + '" data-nltab="bigz">📗 БИГЗ 6 (35)</button>' : '') +
+              (bigz ? '<button type="button" class="nl-tab-btn ' + (activeTab === 'mindmaps' ? 'active' : '') + '" data-nltab="mindmaps">🧠 Мапе ума (БИГЗ)</button>' : '') +
+              '<button type="button" class="nl-tab-btn ' + (activeTab === 'glossary' ? 'active' : '') + '" data-nltab="glossary">📖 Речник (' + GLOSSARY.length + ')</button>' +
             '</div>' +
           '</div>' +
-
-          (activeTab === 'lessons'
-            ? '<div class="nl-unit-pills">' +
-                NL_UNITS.map(function (u) {
-                  return '<button type="button" class="nl-unit-pill ' + (openUnit === u.num ? 'active' : '') + '" data-nlunit="' + u.num + '">' + u.num + '. ' + u.title + ' <small>(' + u.pages + ')</small></button>';
-                }).join('') +
-              '</div>' +
-              '<div class="nl-lessons-list">' +
-                (function () {
-                  var u = NL_UNITS.find(function (x) { return x.num === openUnit; }) || NL_UNITS[0];
-                  return u.lessons.map(function (l) {
-                    var targetLesson = global.BookIndex && global.BookIndex.getLesson(l.target);
-                    var targetLabel = targetLesson ? (targetLesson.chapterNum + '.' + targetLesson.partNum + ' · ' + targetLesson.shortTitle) : l.target;
-                    return '<button type="button" class="nl-lesson-row" data-nllesson="' + l.target + '">' +
-                      '<span class="nl-lnum">' + l.num + '</span>' +
-                      '<span class="nl-lbody">' +
-                        '<strong>' + l.title + '</strong>' +
-                        '<small>Нови Логос, стр. ' + l.p + ' · Отвара таб: <em>' + targetLabel + '</em></small>' +
-                      '</span>' +
-                      '<span class="nl-lgo">Отвори 📕 →</span>' +
-                    '</button>';
-                  }).join('');
-                })() +
-              '</div>'
-            : '<div class="nl-glossary-box">' +
-                '<div class="nl-search-row">' +
-                  '<input type="search" id="nl-glossary-search" class="nl-search-inp" value="' + query.replace(/"/g, '&quot;') + '" placeholder="Претражи појам (нпр. феуд, ктитор, перпер, унијаћење, ћесар...)" aria-label="Претражи историјске појмове" />' +
-                  '<span class="nl-term-count">Приказано: ' + filteredTerms.length + ' / ' + GLOSSARY.length + '</span>' +
-                '</div>' +
-                '<div class="nl-glossary-grid">' +
-                  filteredTerms.map(function (row) {
-                    return '<div class="nl-term-card"><strong>' + row[0] + '</strong><p>' + row[1] + '</p></div>';
-                  }).join('') +
-                '</div>' +
-              '</div>'
-          ) +
+          bodyHtml +
         '</section>';
 
       host.querySelectorAll('[data-nltab]').forEach(function (btn) {
@@ -640,9 +678,20 @@
           draw();
         });
       });
+      host.querySelectorAll('[data-bgzunit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openBigzUnit = btn.dataset.bgzunit;
+          draw();
+        });
+      });
       host.querySelectorAll('[data-nllesson]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           jumpToLogosLesson(btn.dataset.nllesson);
+        });
+      });
+      host.querySelectorAll('[data-bgzlesson]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          jumpToBigzLesson(btn.dataset.bgzlesson);
         });
       });
       var inp = host.querySelector('#nl-glossary-search');
