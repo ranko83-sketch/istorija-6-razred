@@ -481,7 +481,7 @@
         }
       ],
       livingVideo: {
-        src: 'media/living-hist-5-1.mp4',
+        src: 'media/living-hist-5-1.mp4?v=2',
         poster: 'media/wiki-hist-5-1.jpg',
         caption: '🎬 Оживљена историјска слика (Veo): Проглашење Душановог законика — Паја Јовановић'
       },
