@@ -61,6 +61,17 @@ window.MiniGames = (function () {
       ]
     });
   };
+  _games['game-1-3'] = function (el) {
+    return mountMatchGame(el, {
+      cats: [{ id: 'sr', label: '🏰 Средњи век (476–1492)' }, { id: 'nv', label: '⛵ Рани нови век (1492–1769)' }],
+      items: [
+        { text: 'Повеље, житија и летописи + натурални феудални односи', cat: 'sr' },
+        { text: 'Штампане новине, мемоари, путописи и писма', cat: 'nv' },
+        { text: 'Мануфактура, грађанство, компас и Ватова парна машина (1769)', cat: 'nv' },
+        { text: 'Простор Стари свет (Европа, Медитеран, Блиски исток) + феуди', cat: 'sr' }
+      ]
+    });
+  };
   _games['game-2-1'] = function (el) {
     return mountMatchGame(el, {
       cats: [{ id: 'se', label: '🐎 Сеоба народа' }, { id: 'vi', label: '✝️ Византија & Раскол' }],

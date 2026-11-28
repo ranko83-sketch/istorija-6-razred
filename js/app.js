@@ -39,6 +39,17 @@
       p.bestKontrolniByCh.ch3 = p.bestKontrolni;
       migrated = true;
     }
+    if (p.bestKontrolniByCh.ch5 && !p.bestKontrolniByCh.ch3) {
+      p.bestKontrolniByCh.ch3 = p.bestKontrolniByCh.ch5;
+      delete p.bestKontrolniByCh.ch5;
+      migrated = true;
+    }
+    if ((p.bestKontrolniByCh.ch6 || p.bestKontrolniByCh.ch7) && !p.bestKontrolniByCh.ch4) {
+      p.bestKontrolniByCh.ch4 = Math.max(p.bestKontrolniByCh.ch6 || 0, p.bestKontrolniByCh.ch7 || 0);
+      delete p.bestKontrolniByCh.ch6;
+      delete p.bestKontrolniByCh.ch7;
+      migrated = true;
+    }
     if (migrated) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {}
     }
@@ -459,7 +470,7 @@
       card.innerHTML = `
         <div class="lesson-thumb">
           <img src="${lesson.image}" alt="${lesson.shortTitle}" loading="lazy" />
-          <span class="lesson-num-badge">Део ${lesson.chapterNum}.${lesson.partNum} (${lesson.partNum}/${lesson.totalInChapter})</span>
+          <span class="lesson-num-badge">${lesson.bigzCode || `Део ${lesson.chapterNum}.${lesson.partNum}`} (${lesson.partNum}/${lesson.totalInChapter})</span>
           ${lesson.hotBadge ? `<span class="lesson-hot-badge">${lesson.hotBadge}</span>` : ''}
         </div>
         <div class="lesson-card-body">
@@ -518,7 +529,7 @@
       <!-- Lesson Hero -->
       <section class="lesson-hero" id="sec-learn">
         <div>
-          <span class="hero-tag">${ch.icon} Област ${ch.num}: ${ch.shortTitle} · Део ${lesson.partNum} од ${lesson.totalInChapter}</span>
+          <span class="hero-tag">${ch.icon} Тема ${ch.num}: ${ch.shortTitle}${lesson.bigzCode ? ` · ${lesson.bigzCode}` : ''} (${lesson.partNum} од ${lesson.totalInChapter})</span>
           <h1>${lesson.title}</h1>
           <p class="lead">${lesson.subtitle}</p>
           <div class="lesson-card-tags">
