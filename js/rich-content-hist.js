@@ -796,7 +796,7 @@
         }
       ],
       livingVideo: {
-        src: 'media/living-hist-7-2.mp4',
+        src: 'media/living-hist-7-2.mp4?v=2',
         poster: 'media/wiki-hist-7-2.jpg',
         caption: '🎬 Оживљена историјска слика (Veo): Сеоба Срба — Паја Јовановић (1896)'
       },
